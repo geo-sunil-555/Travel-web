@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags -->
+  <title>G&D Travels | Luxury Flights, Rooms, & Agencies Booking</title>
+  <meta name="description"
+    content="Embark on unforgettable journeys with G&D Travels. Search and book premium flights, boutique hotel rooms, curated destinations, and consult with leading luxury travel agencies.">
+  <meta name="keywords"
+    content="travel agency, flight booking, room booking, luxury hotel, travel itinerary, travel consultant, travel locations, G&D Travels">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="app-container">
+
+    <!-- Premium Header / Hover Trigger Zone -->
+    <div class="navbar-trigger"></div>
+
+    <!-- Premium Header / Navbar -->
+    <header class="navbar" id="main-header">
+      <div class="logo-container" id="logo-nav" onclick="app.navigateTo('home')">
+        <div class="logo-icon"><img src="assets/logo.png" alt="G&D Logo"></div>
+        <div class="logo-text">G&D Travels</div>
+      </div>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><span class="nav-link active" id="nav-home" onclick="app.navigateTo('home')">Home</span></li>
+          <li><span class="nav-link" id="nav-flights" onclick="app.navigateTo('flights')">Flights</span></li>
+          <li><span class="nav-link" id="nav-hotels" onclick="app.navigateTo('hotels')">Hotels & Rooms</span></li>
+          <li><span class="nav-link" id="nav-agencies" onclick="app.navigateTo('agencies')">Agencies</span></li>
+          <li><span class="nav-link" id="nav-dashboard" onclick="app.navigateTo('dashboard')">My Dashboard</span></li>
+          <li id="nav-admin-li" style="display: none;"><span class="nav-link" id="nav-admin" onclick="app.navigateTo('admin')">Admin Panel</span></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Switcher -->
+        <button class="btn-icon" id="theme-toggle-btn" aria-label="Toggle Dark/Light Mode" onclick="app.toggleTheme()">
+          <span id="theme-icon">☾</span>
+        </button>
+
+        <!-- Auth Profile Menu / Sign In Container -->
+        <div id="nav-auth-container" style="display: flex; gap: 0.75rem; align-items: center;">
+          <!-- Dynamically populated by JS (Sign In or Profile Dropdown) -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Workspace (SPA Views) -->
+    <main class="view-container">
+
+      <!-- ==================== HOME VIEW ==================== -->
+      <section class="view-section active" id="view-home">
+
+        <!-- Hero Section -->
+        <div class="hero-wrapper">
+          <!-- Horizontal Sliding Background Track -->
+          <div class="hero-slider-track">
+            <div class="hero-slide" style="background-image: url('assets/hero_bg.png');"></div>
+            <div class="hero-slide" style="background-image: url('assets/kyoto_temple.png');"></div>
+            <div class="hero-slide" style="background-image: url('assets/amalfi_coast.png');"></div>
+            <div class="hero-slide" style="background-image: url('assets/swiss_alps.png');"></div>
+            <div class="hero-slide" style="background-image: url('assets/santorini_hotel.png');"></div>
+            <div class="hero-slide" style="background-image: url('assets/hero_bg.png');"></div>
+          </div>
+          
+          <!-- Static Tint Overlay for Text Contrast -->
+          <div class="hero-overlay" id="hero-theme-overlay"></div>
+
+          <div class="hero-content">
+            <span class="hero-tagline">Luxurious Escapes Await</span>
+            <h1 class="hero-title">Discover Your Next Masterpiece Travel Itinerary</h1>
+            <p class="hero-subtitle">Book flights, high-end rooms, discover destinations, and partner with premier
+              global travel agencies all in one unified digital experience.</p>
+          </div>
+
+
+        </div>
+
+        <!-- Curated Destinations Grid Section -->
+        <div class="content-wrapper">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Curated <span>Destinations</span></h2>
+              <p class="section-desc">Hand-picked locations designed to spark wanderlust and deliver unmatched comfort.
+              </p>
+            </div>
+            <div class="filter-bar" id="category-filter-bar">
+              <button class="filter-btn active" onclick="app.filterDestinations('all', this)">All Retreats</button>
+              <button class="filter-btn" onclick="app.filterDestinations('cultural', this)">Cultural Heritage</button>
+              <button class="filter-btn" onclick="app.filterDestinations('coastal', this)">Coastal Luxury</button>
+              <button class="filter-btn" onclick="app.filterDestinations('alpine', this)">Alpine Luxury</button>
+            </div>
+          </div>
+
+          <div class="locations-grid" id="curated-locations-grid">
+            <!-- Location Cards will be populated dynamically by JS -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== FLIGHTS VIEW ==================== -->
+      <section class="view-section" id="view-flights">
+        <div class="view-header-bg">
+          <div class="view-header-slider-wrapper">
+            <div class="view-header-slider-track" id="flights-slider-track">
+              <div class="view-header-slide" style="background-image: url('assets/flights_header_bg.png');"></div>
+              <div class="view-header-slide" style="background-image: url('assets/flights_header_bg_2.png');"></div>
+              <div class="view-header-slide" style="background-image: url('assets/flights_header_bg.png');"></div>
+            </div>
+          </div>
+          <div class="view-header-overlay"></div>
+          <div class="view-header-content">
+            <h2 class="view-header-title">Premium Flight Passageways</h2>
+            <p class="view-header-subtitle">Search business, first-class, and luxury flights with premier international
+              carriers.</p>
+          </div>
+        </div>
+
+        <div class="main-layout">
+          <!-- Sidebar Filters -->
+          <aside class="side-filter-pane" aria-label="Flight Search Filters">
+            <div class="filter-section-title">
+              <span>Filter Flight Paths</span>
+              <button class="btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"
+                onclick="app.resetFlightFilters()">Reset</button>
+            </div>
+
+            <div class="filter-group">
+              <label for="flight-filter-airline">Preferred Carrier</label>
+              <select class="filter-select" id="flight-filter-airline" onchange="app.applyFlightFilters()">
+                <option value="all">All Airlines</option>
+                <option value="Qatar Airways">Qatar Airways</option>
+                <option value="Ethihad Airways">Ethihad Airways</option>
+                <option value="Indigo">Indigo</option>
+                <option value="Air India">Air India</option>
+                <option value="Emaraites Airways">Emaraites Airways</option>
+              </select>
+            </div>
+
+
+
+            <div class="filter-group">
+              <label>Flight Details</label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="flight-filter-nonstop" onchange="app.applyFlightFilters()">
+                <span>Direct / Non-Stop Only</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="flight-filter-amenities" onchange="app.applyFlightFilters()">
+                <span>Wi-Fi & Flatbed Included</span>
+              </label>
+            </div>
+
+            <div class="filter-group">
+              <label for="flight-sort">Sort By</label>
+              <select class="filter-select" id="flight-sort" onchange="app.applyFlightFilters()">
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="duration">Fastest Connection</option>
+              </select>
+            </div>
+          </aside>
+
+          <!-- Flight List Result -->
+          <div class="results-list" id="flights-results-container">
+            <!-- Flight cards populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOTELS VIEW ==================== -->
+      <section class="view-section" id="view-hotels">
+        <div class="view-header-bg">
+          <div class="view-header-bg-img" style="background-image: url('assets/hotels_header_bg.png');"></div>
+          <div class="view-header-overlay"></div>
+          <div class="view-header-content">
+            <h2 class="view-header-title">Boutique Hotels & Rooms</h2>
+            <p class="view-header-subtitle">Reserve a suite at some of the world's most elite resorts, villas, and
+              cabins.</p>
+          </div>
+        </div>
+
+        <div class="main-layout">
+          <!-- Sidebar Filters -->
+          <aside class="side-filter-pane" aria-label="Hotel Search Filters">
+            <div class="filter-section-title">
+              <span>Filter Sanctuary</span>
+              <button class="btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"
+                onclick="app.resetHotelFilters()">Reset</button>
+            </div>
+
+            <div class="filter-group">
+              <label for="hotel-filter-location">Location Region</label>
+              <select class="filter-select" id="hotel-filter-location" onchange="app.applyHotelFilters()">
+                <option value="all">All Locations</option>
+                <option value="Kyoto">Kyoto, Japan</option>
+                <option value="Amalfi">Amalfi Coast, Italy</option>
+                <option value="Swiss">Swiss Alps</option>
+                <option value="Paris">Paris, France</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Dubai">Dubai, UAE</option>
+                <option value="New York">New York, USA</option>
+                <option value="Utah">Utah Desert, USA</option>
+                <option value="London">London, UK</option>
+                <option value="Maldives">Maldives</option>
+                <option value="Thailand">Koh Kood, Thailand</option>
+                <option value="Santorini">Santorini, Greece</option>
+              </select>
+            </div>
+
+
+
+            <div class="filter-group">
+              <label>Amenities Selection</label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="hotel-filter-pool" onchange="app.applyHotelFilters()">
+                <span>Private Infinity Pool</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="hotel-filter-spa" onchange="app.applyHotelFilters()">
+                <span>World-Class Spa / Wellness</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="hotel-filter-dining" onchange="app.applyHotelFilters()">
+                <span>Michelin Star Dining</span>
+              </label>
+            </div>
+
+            <div class="filter-group">
+              <label for="hotel-sort">Sort By</label>
+              <select class="filter-select" id="hotel-sort" onchange="app.applyHotelFilters()">
+                <option value="rating-desc">Rating: High to Low</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </aside>
+
+          <!-- Hotels List Result -->
+          <div class="results-list" id="hotels-results-container">
+            <!-- Hotel cards populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== AGENCIES VIEW ==================== -->
+      <section class="view-section" id="view-agencies">
+        <div class="view-header-bg">
+          <div class="view-header-bg-img" style="background-image: url('assets/agencies_header_bg.png');"></div>
+          <div class="view-header-overlay"></div>
+          <div class="view-header-content">
+            <h2 class="view-header-title">Elite Partner Travel Agencies</h2>
+            <p class="view-header-subtitle">Schedule individual consultations with top-tier travel designers to
+              construct custom luxury voyages.</p>
+          </div>
+        </div>
+
+        <div class="content-wrapper">
+          <div
+            style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; margin-bottom: 3rem;">
+            <div>
+              <h3 style="font-size: 1.5rem; font-weight: 700;">Voyage Architects</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Expert teams certified in creating high-touch,
+                tailor-made itineraries.</p>
+            </div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+              <select class="filter-select" id="agency-filter-specialty" style="width: 220px;"
+                onchange="app.applyAgencyFilters()">
+                <option value="all">All Specialties</option>
+                <option value="Luxury Itineraries">Bespoke luxury itineraries</option>
+                <option value="Heritage & Culture">Heritage, Art & Culture</option>
+                <option value="Alpine Mountaineering">Winter & Alpine Sports</option>
+                <option value="Honeymoons">Honeymoons & Romance</option>
+                <option value="Global Ticketing">Global Flight Bookings</option>
+              </select>
+
+              <select class="filter-select" id="agency-filter-region" style="width: 180px;"
+                onchange="app.applyAgencyFilters()">
+                <option value="all">Global Locations</option>
+                <option value="Milan">Milan Office</option>
+                <option value="Tokyo">Tokyo Office</option>
+                <option value="Geneva">Geneva Office</option>
+                <option value="London">London Office</option>
+                <option value="India">India Offices</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Agencies Card Grid -->
+          <div class="agency-grid" id="agencies-results-container">
+            <!-- Agency Cards populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MY DASHBOARD VIEW ==================== -->
+      <section class="view-section" id="view-dashboard">
+        <div class="view-header-bg">
+          <div class="view-header-bg-img" style="background-image: url('assets/dashboard_header_bg.png');"></div>
+          <div class="view-header-overlay"></div>
+          <div class="view-header-content">
+            <h2 class="view-header-title">My Travel Vault</h2>
+            <p class="view-header-subtitle">Review active boardings, booked sanctuaries, and private agency
+              consultations.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-layout">
+          <!-- Stats Summary -->
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <div class="stat-icon blue">✈</div>
+              <div>
+                <div class="stat-number" id="stats-flights-count">0</div>
+                <div class="stat-label">Active Boardings</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green">🏨</div>
+              <div>
+                <div class="stat-number" id="stats-hotels-count">0</div>
+                <div class="stat-label">Booked Suites</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon amber">🤝</div>
+              <div>
+                <div class="stat-number" id="stats-agencies-count">0</div>
+                <div class="stat-label">Agency Sessions</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booked Flight Passageways -->
+          <div class="itinerary-section">
+            <h3 class="itinerary-section-title"><span>✈</span> Confirmed Flight Passes</h3>
+            <div id="booked-flights-list" class="ticket-container">
+              <!-- Dynamically populated or empty box -->
+            </div>
+          </div>
+
+          <!-- Booked Hotels -->
+          <div class="itinerary-section">
+            <h3 class="itinerary-section-title"><span>🏨</span> Hotel Sanctuaries</h3>
+            <div id="booked-hotels-list" class="ticket-container">
+              <!-- Dynamically populated or empty box -->
+            </div>
+          </div>
+
+          <!-- Booked Agency consultations -->
+          <div class="itinerary-section">
+            <h3 class="itinerary-section-title"><span>🤝</span> Custom Travel Consultations</h3>
+            <div id="booked-agencies-list" class="ticket-container">
+              <!-- Dynamically populated or empty box -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ADMIN PANEL VIEW ==================== -->
+      <section class="view-section" id="view-admin">
+        <div class="view-header-bg">
+          <!-- Exit Admin Panel Action -->
+          <button class="btn-admin-exit" onclick="app.handleLogout()" aria-label="Sign Out & Exit">
+            <span>←</span> Sign Out & Exit
+          </button>
+
+          <div class="view-header-bg-img" style="background-image: url('assets/dashboard_header_bg.png');"></div>
+          <div class="view-header-overlay"></div>
+          <div class="view-header-content">
+            <h2 class="view-header-title">Admin Concierge Panel</h2>
+            <p class="view-header-subtitle">Regulate user accounts, flights, and hotel reservation systems globally.</p>
+          </div>
+        </div>
+
+        <div class="content-wrapper" style="padding-top: 3rem;">
+          <!-- Admin Statistics Bar -->
+          <div class="dashboard-stats" style="margin-bottom: 3rem;">
+            <div class="stat-card">
+              <div class="stat-icon blue">👤</div>
+              <div>
+                <div class="stat-number" id="admin-users-count">0</div>
+                <div class="stat-label">Total Users</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">✈</div>
+              <div>
+                <div class="stat-number" id="admin-flights-count">0</div>
+                <div class="stat-label">Total Flight Passes</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon amber">🏨</div>
+              <div>
+                <div class="stat-number" id="admin-hotels-count">0</div>
+                <div class="stat-label">Total Hotel Suites</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Registered Users -->
+          <div style="margin-bottom: 4rem;">
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+              <span>👤</span> Registered User Vault
+            </h3>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Address</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-table-body">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Section: Active Flight Passes -->
+          <div style="margin-bottom: 4rem;">
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+              <span>✈</span> Active Flight Passes
+            </h3>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Passenger</th>
+                    <th>User Email</th>
+                    <th>Carrier / Flight</th>
+                    <th>Route</th>
+                    <th>Seat</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-flights-table-body">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Section: Hotel Sanctuary Bookings -->
+          <div style="margin-bottom: 4rem;">
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+              <span>🏨</span> Active Hotel Suites Bookings
+            </h3>
+            <div class="admin-table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Guest</th>
+                    <th>User Email</th>
+                    <th>Sanctuary</th>
+                    <th>Room Type</th>
+                    <th>Nights</th>
+                    <th>Total Cost</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-hotels-table-body">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== BOOKING MODALS ==================== -->
+
+    <!-- FLIGHT BOOKING FORM MODAL -->
+    <div class="modal-overlay" id="flight-booking-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Complete Flight Booking</h3>
+          <button class="modal-close" onclick="app.closeModal('flight-booking-modal')"
+            aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-summary-card">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span id="modal-flight-airline" style="font-weight: 700;">Qatar Airways</span>
+              <span id="modal-flight-price" style="color: var(--primary); font-weight: 800;">$1,200</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);">
+              <span id="modal-flight-path">New York &rarr; Kyoto</span> &bull;
+              <span id="modal-flight-details">Non-Stop (14h 20m)</span>
+            </div>
+          </div>
+
+          <form id="flight-booking-form" onsubmit="event.preventDefault(); app.confirmFlightBooking();">
+            <div class="modal-form-group">
+              <label for="f-passenger-name">Lead Passenger Name</label>
+              <input type="text" id="f-passenger-name" class="modal-input" required placeholder="Johnathan Doe">
+            </div>
+            <div class="modal-form-group">
+              <label for="f-passenger-passport">Passport Number</label>
+              <input type="text" id="f-passenger-passport" class="modal-input" required placeholder="E.g. Z5689422"
+                pattern="[A-Z0-9]{6,12}">
+            </div>
+            <div class="modal-form-group">
+              <label for="f-seat-pref">Seat Preference</label>
+              <select id="f-seat-pref" class="modal-input">
+                <option value="First Class Suite (Window)">First Class Suite (Window)</option>
+                <option value="First Class Suite (Center Double)">First Class Suite (Center Double)</option>
+                <option value="Business Class Flatbed (Window)">Business Class Flatbed (Window)</option>
+                <option value="Business Class Flatbed (Aisle)">Business Class Flatbed (Aisle)</option>
+                <option value="Premium Economy (Window)">Premium Economy (Window)</option>
+                <option value="Premium Economy (Aisle)">Premium Economy (Aisle)</option>
+                <option value="Upper Deck Panorama (Window)">Upper Deck Panorama (Window)</option>
+                <option value="Extra Legroom (Exit Row)">Extra Legroom (Exit Row)</option>
+                <option value="Standard (Window)">Standard (Window)</option>
+                <option value="Standard (Aisle)">Standard (Aisle)</option>
+              </select>
+            </div>
+
+            <div class="modal-form-actions">
+              <button type="button" class="btn-secondary"
+                onclick="app.closeModal('flight-booking-modal')">Cancel</button>
+              <button type="submit" class="btn-primary">Confirm & Book Flight</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOTEL ROOM BOOKING FORM MODAL -->
+    <div class="modal-overlay" id="hotel-booking-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Book Hotel Sanctum</h3>
+          <button class="modal-close" onclick="app.closeModal('hotel-booking-modal')"
+            aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-summary-card">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span id="modal-hotel-name" style="font-weight: 700;">Aman Kyoto</span>
+              <span id="modal-hotel-price" style="color: var(--secondary); font-weight: 800;">$950 / night</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);" id="modal-hotel-location">
+              Kyoto, Japan
+            </div>
+          </div>
+
+          <form id="hotel-booking-form" onsubmit="event.preventDefault(); app.confirmHotelBooking();">
+            <div class="modal-form-group">
+              <label for="h-guest-name">Lead Guest Name</label>
+              <input type="text" id="h-guest-name" class="modal-input" required placeholder="Johnathan Doe">
+            </div>
+            <div class="modal-form-group">
+              <label for="h-room-type">Select Room Class</label>
+              <select id="h-room-type" class="modal-input" onchange="app.updateHotelModalPrice()">
+                <option value="suite" data-multiplier="1">Deluxe Suite (Base Price)</option>
+                <option value="villa" data-multiplier="1.6">Luxury Pavilion Villa (+60%)</option>
+                <option value="presidential" data-multiplier="2.5">Owner's Signature Residence (+150%)</option>
+              </select>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="modal-form-group">
+                <label for="h-checkin">Check In</label>
+                <input type="date" id="h-checkin" class="modal-input" required value="2026-07-16">
+              </div>
+              <div class="modal-form-group">
+                <label for="h-checkout">Check Out</label>
+                <input type="date" id="h-checkout" class="modal-input" required value="2026-07-23">
+              </div>
+            </div>
+
+            <div class="modal-form-actions">
+              <button type="button" class="btn-secondary"
+                onclick="app.closeModal('hotel-booking-modal')">Cancel</button>
+              <button type="submit" class="btn-primary"
+                style="background: linear-gradient(135deg, var(--secondary), #059669);">Confirm Reservation</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENCY CONSULTATION BOOKING MODAL -->
+    <div class="modal-overlay" id="agency-booking-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Book Agency Consultation</h3>
+          <button class="modal-close" onclick="app.closeModal('agency-booking-modal')"
+            aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-summary-card">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span id="modal-agency-name" style="font-weight: 700;">Lux Voyage Design</span>
+              <span style="color: var(--warning); font-weight: 800;">Consultation Session</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);" id="modal-agency-specialty">
+              Bespoke itineraries & lifestyle management.
+            </div>
+          </div>
+
+          <form id="agency-booking-form" onsubmit="event.preventDefault(); app.confirmAgencyBooking();">
+            <div class="modal-form-group">
+              <label for="a-client-name">Your Full Name</label>
+              <input type="text" id="a-client-name" class="modal-input" required placeholder="Johnathan Doe">
+            </div>
+            <div class="modal-form-group">
+              <label for="a-client-email">Email Address</label>
+              <input type="email" id="a-client-email" class="modal-input" required placeholder="john@example.com">
+            </div>
+            <div class="modal-form-group">
+              <label for="a-consult-type">Consultation Type</label>
+              <select id="a-consult-type" class="modal-input">
+                <option value="Video Call">Video Telepresence (Zoom/Teams)</option>
+                <option value="Phone Call">Direct Private Call</option>
+                <option value="In Person">In-Office Lounge Session</option>
+              </select>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="modal-form-group">
+                <label for="a-date">Select Date</label>
+                <input type="date" id="a-date" class="modal-input" required value="2026-06-25">
+              </div>
+              <div class="modal-form-group">
+                <label for="a-time">Select Time</label>
+                <select id="a-time" class="modal-input">
+                  <option value="10:00 AM">10:00 AM EST</option>
+                  <option value="02:00 PM">02:00 PM EST</option>
+                  <option value="04:30 PM">04:30 PM EST</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="modal-form-actions">
+              <button type="button" class="btn-secondary"
+                onclick="app.closeModal('agency-booking-modal')">Cancel</button>
+              <button type="submit" class="btn-primary"
+                style="background: linear-gradient(135deg, var(--warning), #d97706);">Schedule Consultation</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTHENTICATION (LOGIN & REGISTRATION) MODAL -->
+    <div class="modal-overlay" id="auth-modal">
+      <div class="modal-content" style="max-width: 450px;">
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" id="auth-tab-login" onclick="app.setAuthTab('login')">Sign In</button>
+          <button class="auth-tab-btn" id="auth-tab-register" onclick="app.setAuthTab('register')">Register</button>
+        </div>
+        <div class="modal-header" style="border-top: none; background: transparent; padding: 0.75rem 1.5rem 0.25rem;">
+          <h3 class="modal-title" id="auth-modal-title">Sign In to G&D Travels</h3>
+          <button class="modal-close" onclick="app.closeModal('auth-modal')" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" style="padding-top: 0.5rem;">
+
+          <!-- LOGIN FORM -->
+          <div class="auth-form-content active" id="auth-form-login">
+            <form id="login-form" onsubmit="event.preventDefault(); app.handleLoginSubmit();">
+              <div class="modal-form-group">
+                <label for="l-identifier">Email or Mobile Number</label>
+                <input type="text" id="l-identifier" class="modal-input" required
+                  placeholder="E.g. jane@example.com or 9876543210">
+              </div>
+              <div class="modal-form-group">
+                <label for="l-password">Password</label>
+                <input type="password" id="l-password" class="modal-input" required placeholder="••••••••">
+              </div>
+              <div class="modal-form-actions">
+                <button type="submit" class="btn-primary"
+                  style="padding: 0.8rem; justify-content: center; width: 100%;">Access Account</button>
+              </div>
+            </form>
+            <div class="auth-modal-hint">Don't have an account? <span onclick="app.setAuthTab('register')">Create one
+                now</span></div>
+          </div>
+
+          <!-- REGISTRATION FORM -->
+          <div class="auth-form-content" id="auth-form-register">
+            <form id="register-form" onsubmit="event.preventDefault(); app.handleRegisterSubmit();">
+              <div class="modal-form-group">
+                <label for="r-name">Full Name</label>
+                <input type="text" id="r-name" class="modal-input" required placeholder="Jane Smith">
+              </div>
+              <div class="modal-form-group">
+                <label for="r-email">Email Address</label>
+                <input type="email" id="r-email" class="modal-input" required placeholder="jane@example.com">
+              </div>
+              <div class="modal-form-group">
+                <label for="r-mobile">Mobile Number</label>
+                <input type="tel" id="r-mobile" class="modal-input" required placeholder="9876543210"
+                  pattern="[0-9]{10}">
+              </div>
+              <div class="modal-form-group">
+                <label for="r-address">Address</label>
+                <input type="text" id="r-address" class="modal-input" required
+                  placeholder="123 Luxury Way, Beverly Hills, CA">
+              </div>
+              <div class="modal-form-group">
+                <label for="r-password">Password</label>
+                <input type="password" id="r-password" class="modal-input" required placeholder="••••••••">
+              </div>
+              <div class="modal-form-actions">
+                <button type="submit" class="btn-primary"
+                  style="padding: 0.8rem; justify-content: center; width: 100%;">Create Exclusive Account</button>
+              </div>
+            </form>
+            <div class="auth-modal-hint">Already have an account? <span onclick="app.setAuthTab('login')">Sign In</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST POPUP NOTIFICATION -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo" onclick="app.navigateTo('home')" style="cursor: pointer;">
+            <div class="logo-icon"><img src="assets/logo.png" alt="G&D Logo"></div>
+            <div class="logo-text">G&D Travels</div>
+          </div>
+          <p class="footer-brand-desc">G&D Travels provides luxury, high-end travel reservation systems. Connect to
+            global destinations, secure premium suites, select elite flights, and partner with bespoke agencies.</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Reservations</h4>
+          <ul class="footer-col-links">
+            <li><a href="#" onclick="event.preventDefault(); app.navigateTo('flights')">Luxury Flights</a></li>
+            <li><a href="#" onclick="event.preventDefault(); app.navigateTo('hotels')">Exclusive Rooms</a></li>
+            <li><a href="#" onclick="event.preventDefault(); app.navigateTo('agencies')">Bespoke Agencies</a></li>
+            <li><a href="#" onclick="event.preventDefault(); app.navigateTo('dashboard')">Itineraries Vault</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Curated Retreats</h4>
+          <ul class="footer-col-links">
+            <li><a href="#" onclick="event.preventDefault(); app.setDestFilter('coastal')">Amalfi Coast</a></li>
+            <li><a href="#" onclick="event.preventDefault(); app.setDestFilter('cultural')">Kyoto Heritage</a></li>
+            <li><a href="#" onclick="event.preventDefault(); app.setDestFilter('alpine')">Swiss Chalets</a></li>
+            <li><a href="#" onclick="event.preventDefault(); app.setDestFilter('all')">Global Portfolios</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Corporate</h4>
+          <ul class="footer-col-links">
+            <li><a href="#">About G&D Travels</a></li>
+            <li><a href="#">Safety & Health</a></li>
+            <li><a href="#">Privacy Charter</a></li>
+            <li><a href="#">Contact Concierge</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 G&D Travels Group. All rights reserved. Designed for elite exploration.</div>
+        <div style="display: flex; gap: 1rem;">
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript Core -->
+  <script src="app.js"></script>
+</body>
+
+</html>
